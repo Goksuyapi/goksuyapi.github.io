@@ -1318,6 +1318,7 @@ window.VERI={
   },
   "adim": 3
  },
+ "dukkan": {"A":[{"f":"D2","net":126.90,"brut":138.56},{"f":"D3","net":82.14,"brut":90.10}],"B":[{"f":"D1","net":150.62,"brut":158.89}]},
  "blok": {
   "A": [
    4,
@@ -1916,32 +1917,32 @@ window.VERI={
   },
   {
    "g": "Dükkânlar",
-   "ad": "Dükkân D1, kafe",
+   "ad": "B Blok, Dükkân 16, kafe",
    "f": "D1_gunduz.jpg"
   },
   {
    "g": "Dükkânlar",
-   "ad": "Dükkân D1, kafe, gece",
+   "ad": "B Blok, Dükkân 16, kafe, gece",
    "f": "D1_gece.jpg"
   },
   {
    "g": "Dükkânlar",
-   "ad": "Dükkân D2, kafe",
+   "ad": "A Blok, Dükkân 16, kafe",
    "f": "D2_gunduz.jpg"
   },
   {
    "g": "Dükkânlar",
-   "ad": "Dükkân D2, kafe, gece",
+   "ad": "A Blok, Dükkân 16, kafe, gece",
    "f": "D2_gece.jpg"
   },
   {
    "g": "Dükkânlar",
-   "ad": "Dükkân D3, kafe",
+   "ad": "A Blok, Dükkân 17, kafe",
    "f": "D3_gunduz.jpg"
   },
   {
    "g": "Dükkânlar",
-   "ad": "Dükkân D3, kafe, gece",
+   "ad": "A Blok, Dükkân 17, kafe, gece",
    "f": "D3_gece.jpg"
   }
  ]

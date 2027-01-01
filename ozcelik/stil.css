@@ -60,3 +60,4 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 #noktalar .satildi{position:absolute;right:-6px;top:-8px;margin:0;font-size:9px;padding:2px 5px}#planust p{display:none}}
 .tumproje{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--ko2);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}.ayimza a{display:grid;justify-items:center;gap:6px;color:#f4e6d6;text-decoration:none}
 @media(max-width:1180px) and (min-width:901px){.marka small{display:none}nav button,.sag button{padding:0 9px}}@media(max-width:900px){.tumproje{order:-1;min-height:34px;padding:0 12px;font-size:14px;margin-right:calc(100% - 160px)}}
+#kat button{padding:0 4px;min-width:0}#kat button:first-child:nth-last-child(6){flex:none;padding:0 9px}
