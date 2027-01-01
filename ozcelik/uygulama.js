@@ -62,13 +62,14 @@ new ResizeObserver(iste).observe(tv);
 const kv=$('kure'),gl=kv.getContext('webgl',{antialias:false,alpha:false,depth:false,powerPreference:'high-performance'});let yon=0,egim=-.2,acik=1.8,doku=null,kd=null,son3=0,prog,uA,uF,olcek=1,vx=0,vy=0,sont=0;
 if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};prog=gl.createProgram();
   gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0,1);}'));
-  gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 a;uniform vec2 f;void main(){vec3 d=normalize(vec3(v.x*f.x,v.y*f.y,1.));float c=cos(a.y),s=sin(a.y);d=vec3(d.x,d.y*c+d.z*s,d.z*c-d.y*s);float u=atan(d.x,d.z)+a.x;gl_FragColor=texture2D(t,vec2(u/6.2831853+.5,.5-asin(clamp(d.y,-1.,1.))/3.1415927));}'));
+  gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 a;uniform vec2 f;void main(){float X=v.x*f.x,Y=v.y*f.y,k=X*X/2.25,q=(-k*.5+sqrt(max(0.,k*k*.25-(k+1.)*(k*.25-1.))))/(k+1.),S=1.5/(.5+q);vec3 d=normalize(vec3(X,Y,S*q));float c=cos(a.y),s=sin(a.y);d=vec3(d.x,d.y*c+d.z*s,d.z*c-d.y*s);float u=atan(d.x,d.z)+a.x;gl_FragColor=texture2D(t,vec2(u/6.2831853+.5,.5-asin(clamp(d.y,-1.,1.))/3.1415927));}'));
   gl.linkProgram(prog);gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const p=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);uA=gl.getUniformLocation(prog,'a');uF=gl.getUniformLocation(prog,'f')}
 function kure(z){son3=0;if(!gl||!doku)return;const w0=kv.clientWidth,h0=kv.clientHeight;if(!w0||!h0)return;
   // yavas cihazda cozunurluk kendiliginden iner, donus akici kalir
   if(sont&&z-sont<200){const f=z-sont;if(f>30&&++agir>6&&olcek>.55){olcek*=.8;agir=0}else if(f<20)agir=Math.max(0,agir-.5)}sont=z;
-  const dp=Math.min(devicePixelRatio||1,2)*Math.min(1,Math.sqrt(2.2e6/(w0*h0*Math.min(devicePixelRatio||1,2)**2)))*olcek,w=w0*dp|0,h=h0*dp|0;if(kv.width!==w||kv.height!==h){kv.width=w;kv.height=h}gl.viewport(0,0,w,h);const t=Math.tan(acik/2),b=Math.sqrt(w*h)*(w>h?1.15:1.3);
-  gl.bindTexture(gl.TEXTURE_2D,doku);gl.uniform2f(uA,yon,egim);gl.uniform2f(uF,t*w/b,t*h/b);gl.drawArrays(gl.TRIANGLES,0,3);
+  const dp=Math.min(devicePixelRatio||1,2)*Math.min(1,Math.sqrt(2.2e6/(w0*h0*Math.min(devicePixelRatio||1,2)**2)))*olcek,w=w0*dp|0,h=h0*dp|0;if(kv.width!==w||kv.height!==h){kv.width=w;kv.height=h}gl.viewport(0,0,w,h);// genis aci: telefonda yatay yaklasik 98, bilgisayarda dikey 76 derece; mimari (panini) izdusum kenarlari esnetmez
+  const o=Math.tan(acik/2)/Math.tan(.9),fx=o*(h>w?1.13:.78*w/h),fy=o*(h>w?1.13*Math.pow(h/w,.8):.78);
+  gl.bindTexture(gl.TEXTURE_2D,doku);gl.uniform2f(uA,yon,egim);gl.uniform2f(uF,fx,fy);gl.drawArrays(gl.TRIANGLES,0,3);
   if(!uc.size&&(Math.abs(vx)>2e-4||Math.abs(vy)>2e-4)){yon+=vx;egim=Math.min(1.3,Math.max(-1.3,egim+vy));vx*=.93;vy*=.9;iste3()}else if(!uc.size)sont=0}
 let agir=0,uc=new Map();
 const iste3=()=>{if(!son3)son3=requestAnimationFrame(kure)};
@@ -84,7 +85,7 @@ function odaVeri(ad){if(!bek.has(ad)){const b={};b.soz=new Promise((ok,red)=>{b.
 window.ONIZLE=o=>Object.assign(KUCUK,o);let onz=null;
 const onizle=()=>onz||=new Promise(ok=>{const s=document.createElement('script');s.src='oda/onizle.js';s.onload=s.onerror=ok;document.head.append(s)});
 const bosta=window.requestIdleCallback||(f=>setTimeout(f,200));
-async function odaAc(ad){D.oda=ad;const r=V.daire[D.daire].oda.find(o=>o.k===ad);$('odaad').textContent=`Daire ${no()}, ${r.ad}`;$('odam2').textContent=say(r.m2)+' m²';odaListe();yon=(V.yon[ad]||0)*Math.PI/180;egim=-.2;acik=1.8;vx=vy=0;
+async function odaAc(ad){D.oda=ad;const r=V.daire[D.daire].oda.find(o=>o.k===ad);$('odaad').textContent=`Daire ${no()}, ${r.ad}`;$('odam2').textContent=say(r.m2)+' m²';odaListe();yon=(V.yon[ad]||0)*Math.PI/180;egim=-.14;acik=1.8;vx=vy=0;
   if(!gl){$('odayukle').hidden=false;$('odayukle').textContent='Bu cihaz 360° görünümü açamıyor';return}
   if(DK.has(ad)){doku=DK.get(ad);sakla(ad,doku);$('odayukle').hidden=true;iste3()}
   else{$('odayukle').hidden=false;$('odayukle').textContent='Oda yükleniyor';let tam=false;
@@ -94,9 +95,9 @@ async function odaAc(ad){D.oda=ad;const r=V.daire[D.daire].oda.find(o=>o.k===ad)
 function odaListe(){dugmeler($('odalar'),V.daire[D.daire].oda.filter(o=>o.k).map(o=>[o.k,o.ad]),D.oda,odaAc)}
 let t3=null;const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
 kv.onpointerdown=e=>{vx=vy=0;uc.set(e.pointerId,[e.clientX,e.clientY]);t3=[e.clientX,e.clientY,yon,egim];kv.setPointerCapture(e.pointerId)};
-kv.onpointermove=e=>{if(!uc.has(e.pointerId))return;if(uc.size===2){const o=[...uc.values()],d0=Math.hypot(o[0][0]-o[1][0],o[0][1]-o[1][1]);uc.set(e.pointerId,[e.clientX,e.clientY]);const n=[...uc.values()],d1=Math.hypot(n[0][0]-n[1][0],n[0][1]-n[1][1]);acik=Math.min(2.1,Math.max(.6,acik*d0/Math.max(d1,1)));t3=null}else{uc.set(e.pointerId,[e.clientX,e.clientY]);if(!t3)t3=[e.clientX,e.clientY,yon,egim];const k=acik/Math.max(kv.clientWidth,kv.clientHeight);const y0=yon,g0=egim;yon=t3[2]-(e.clientX-t3[0])*k;egim=Math.min(1.3,Math.max(-1.3,t3[3]+(e.clientY-t3[1])*k));if(!sakin){vx=vx*.5+(yon-y0)*.5;vy=vy*.5+(egim-g0)*.5;zs=performance.now()}}iste3()};
+kv.onpointermove=e=>{if(!uc.has(e.pointerId))return;if(uc.size===2){const o=[...uc.values()],d0=Math.hypot(o[0][0]-o[1][0],o[0][1]-o[1][1]);uc.set(e.pointerId,[e.clientX,e.clientY]);const n=[...uc.values()],d1=Math.hypot(n[0][0]-n[1][0],n[0][1]-n[1][1]);acik=Math.min(1.95,Math.max(.6,acik*d0/Math.max(d1,1)));t3=null}else{uc.set(e.pointerId,[e.clientX,e.clientY]);if(!t3)t3=[e.clientX,e.clientY,yon,egim];const k=acik*1.25/Math.max(kv.clientWidth,kv.clientHeight);const y0=yon,g0=egim;yon=t3[2]-(e.clientX-t3[0])*k;egim=Math.min(1.3,Math.max(-1.3,t3[3]+(e.clientY-t3[1])*k));if(!sakin){vx=vx*.5+(yon-y0)*.5;vy=vy*.5+(egim-g0)*.5;zs=performance.now()}}iste3()};
 let zs=0;kv.onpointerup=kv.onpointercancel=e=>{uc.delete(e.pointerId);t3=null;if(performance.now()-zs>60)vx=vy=0;iste3()};
-kv.addEventListener('wheel',e=>{e.preventDefault();acik=Math.min(2.1,Math.max(.6,acik*(1+e.deltaY*.001)));iste3()},{passive:false});
+kv.addEventListener('wheel',e=>{e.preventDefault();acik=Math.min(1.95,Math.max(.6,acik*(1+e.deltaY*.001)));iste3()},{passive:false});
 kv.onkeydown=e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(k){yon+=k[0];egim=Math.min(1.3,Math.max(-1.3,egim+k[1]));iste3();e.preventDefault()}};
 new ResizeObserver(iste3).observe(kv);
 $('cik').onclick=()=>git('planlar');
