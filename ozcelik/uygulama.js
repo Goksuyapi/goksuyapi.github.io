@@ -22,8 +22,9 @@ function netle(){if(KK||D.gece&&V.don.gm||tut||git_||hz)return;const m=M(),h=sir
   for(const i of L){const k=m+i;if(net[m].has(i)||isn.has(k)||isn.size>1)continue;isn.add(k);fetch(`don/n/${m}_${String(i).padStart(2,'0')}.webp`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(bitmap).then(b=>{net[m].set(i,b);if(net[m].size>7)for(const[q,v]of net[m])if(q!==sira(aci)&&!hedefler().includes(q)){v.close&&v.close();net[m].delete(q);break}iste()}).catch(()=>{}).finally(()=>{isn.delete(k);setTimeout(netle,60)})}}
 function durul(){if(tut||git_||hz)return;const a=Math.round(aci/15)*15;if(Math.abs(a-aci)<.01){aci=a;netle();return}yonel(a,420)}
 function hedefler(){const k=D.blok==='A'?'B':'A';return[sira(aci),sira(zemin()?V.cephe[k][0]:V.cephe[V.blok[k][V.blok[D.blok].indexOf(D.daire)]]),...(zemin()?V.cephe[D.blok]:V.blok[D.blok].map(q=>V.cephe[q])).map(sira)]}
+let dokundu=false; // ilk dokunusa kadar yalniz gereken kareler iner (telefon verisi)
 function yukle(){const m=M();
-  while(inen.size<8){let en=-1,p=1e9;const[h0,...H]=hedefler();for(let i=0;i<N;i++){if(paket[m][i]||inen.has(m+i))continue;const q=i===h0?-3:H.includes(i)?-2:i%HALKA===0?-1:uzak(i,h0);if(q<p){p=q;en=i}}
+  while(inen.size<8){let en=-1,p=1e9;const[h0,...H]=hedefler();for(let i=0;i<N;i++){if(paket[m][i]||inen.has(m+i))continue;const q=i===h0?-3:H.includes(i)?-2:i%HALKA===0?-1:uzak(i,h0);if(q>PEN&&!dokundu)continue;if(q<p){p=q;en=i}}
     if(en<0)break;const i=en,k=m+i;inen.add(k);fetch(dosya(m,i)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{paket[m][i]=b;coz_()}).catch(()=>new Promise(r=>setTimeout(r,1500))).finally(()=>{inen.delete(k);yukle()})}}
 function coz_(){const m=M(),h=sira(aci),H=hedefler(),L=[];
   for(let i=0;i<N;i++){const u=uzak(i,h),al=u<=PEN||i%HALKA===0||H.includes(i),v=resim[m].get(i);if(al&&!v&&paket[m][i]&&!cozen.has(m+i))L.push([u,i]);else if(v&&u>PEN+6&&i%HALKA&&!H.includes(i)){v.close&&v.close();resim[m].delete(i)}}
@@ -37,7 +38,7 @@ function izdusum(p,a){ // kamera: merkez cevresinde daire
 let oran=4/3;
 function boya(){ciz=0;const o_=tv.clientWidth*tv.clientHeight,dp=Math.min(devicePixelRatio||1,2,Math.sqrt(3e6/Math.max(o_,1))),w=tv.clientWidth*dp|0,h=tv.clientHeight*dp|0;if(!w||!h)return;if(tv.width!==w||tv.height!==h){tv.width=w;tv.height=h}
   const K=resim[M()],i=sira(aci);let im=null,j=i;for(let d=0;d<=N/2&&!im;d++)for(const q of[(i+d)%N,(i-d+N)%N])if(!im&&K.has(q)){im=K.get(q);j=q}
-  if(i!==don_){don_=i;coz_()}
+  if(i!==don_){don_=i;coz_();yukle()}
   if(!tut&&!git_&&!hz){const q=net[M()].get(i);if(q){im=q;j=i}}
   if(!im)return;oran=im.width/im.height;const genis=innerWidth>900,kay=genis?185*dp:0,s=Math.max((w+2*kay)/(im.width),h/(im.height))*(KK&&oran<1.4&&!(D.gece&&V.don.gm)?1.15:1),W=(im.width)*s,H=(im.height)*s,x=(w-W)/2+kay,y=(h-H)/2;cx.imageSmoothingQuality=tut||git_?'medium':'high';cx.drawImage(im,x,y,W,H);
   const t=(j*360/N+V.don.a0)*Math.PI/180,z0=zemin()?.2:3.3+2.9*(D.kat-1),z1=zemin()?3.2:z0+2.9,G=V.iz[D.blok],E=[V.don.m[0]+V.don.r*Math.cos(t),V.don.m[1]+V.don.r*Math.sin(t),V.don.h],en=V.engel.filter(o=>o.b!==D.blok),pt=(p,z)=>{const q=izdusum([p[0],p[1],z],t);return[x+q[0]*W,y+q[1]*H]};
@@ -60,7 +61,7 @@ function kapali(E,c,o){for(let i=0;i<o.p.length;i++){const a=o.p[i],b=o.p[(i+1)%
 const don=$('don');
 let hz=0,zaman=0;const az=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // bina yalniz kullanici surukledikce doner; birakinca kisa bir suzulme ile durur
-don.onpointerdown=e=>{git_=0;hz=0;tut=[e.clientX,aci];don.setPointerCapture(e.pointerId);$('ipucu').style.opacity=0};
+don.onpointerdown=e=>{if(!dokundu){dokundu=true;yukle()}git_=0;hz=0;tut=[e.clientX,aci];don.setPointerCapture(e.pointerId);$('ipucu').style.opacity=0};
 don.onpointermove=e=>{if(!tut)return;const a=tut[1]-(e.clientX-tut[0])*(KK?.45:.3),s=performance.now();hz=hz*.6+(a-aci)/Math.max(s-zaman,8)*.4;zaman=s;aci=a;iste()};
 don.onpointerup=don.onpointercancel=()=>{if(!tut)return;tut=null;if(az||performance.now()-zaman>60||Math.abs(hz)<.01)hz=0;if(hz)suz();else durul()};
 function suz(){let s=performance.now();const f=z=>{if(tut||git_||!hz)return;const g=Math.min(z-s,40);s=z;aci+=hz*g;hz*=Math.pow(.994,g);iste();if(Math.abs(hz)>.004)requestAnimationFrame(f);else{hz=0;durul()}};requestAnimationFrame(f)}
