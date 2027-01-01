@@ -570,7 +570,7 @@ function sayfaKur(h) {
   } else if (h === 'galeri') {
     bas('Dış görünüş', 'Çevre ve manzara temsilîdir.'); Q.append(izgara(GUN, 'i45', ad)); bas('Gece'); Q.append(izgara(GEC, 'i45', ad)); bas('Daire 8', '3+1 dairenin odaları. Eşyalar temsilîdir.'); Q.append(izgara(IC, 'i34', ad)); bas('Bina girişi'); Q.append(izgara(HOLG, 'i45', ad));
   } else {
-    bas('Filmler'); Q.insertAdjacentHTML('beforeend', `<div class="filmler">${[['tanitim', 'Tanıtım filmi', 'Sesli, 24 saniye'], ['daire_8', 'Daire 8', 'Sesli, 41 saniye'], ['site_filmi', 'Site filmi', 'Sesli, 44 saniye']].map(([k, a, b]) => `<div><div class="oyna"><video controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="none" poster="medya/${k}.jpg" src="medya/${k}.mp4" aria-label="${a}"></video><i></i></div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>`);
+    bas('Filmler'); Q.insertAdjacentHTML('beforeend', `<div class="filmler">${[['tanitim', 'Tanıtım filmi', 'Sesli, 24 saniye'], ['daire_8', 'Daire 8', 'Sesli, 34 saniye'], ['site_filmi', 'Site filmi', 'Sesli, 44 saniye']].map(([k, a, b]) => `<div><div class="oyna"><video controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="none" poster="medya/${k}.jpg" src="medya/${k}.mp4" aria-label="${a}"></video><i></i></div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>`);
     const V = $$('video', Q); $$('.oyna i', Q).forEach((i, n) => i.onclick = () => V[n].paused ? V[n].play().catch(() => 0) : V[n].pause()); V.forEach(v => v.onplay = () => V.forEach(w => w !== v && w.pause()));
   }
 }
