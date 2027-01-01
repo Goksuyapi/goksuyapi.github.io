@@ -14,12 +14,14 @@ const N=V.don.n,tv=$('tuval'),cx=tv.getContext('2d',{alpha:false}),KK=matchMedia
 const paket={g:[],n:[]},resim={g:new Map(),n:new Map()},cozen=new Set(),inen=new Set();let aci=V.don.on.A,ciz=0,tut=null,don_=0,kay_=0,git_=0;
 const M=()=>D.gece?'n':'g',sira=a=>((Math.round(a/360*N)%N)+N)%N,uzak=(a,b)=>{const d=Math.abs(a-b)%N;return Math.min(d,N-d)};
 const dosya=(m,i)=>`don/${KK?'k':'b'}/${m}_${String(i).padStart(2,'0')}.webp`;
-function hedefler(){return[sira(aci),sira(V.don.on[D.blok==='A'?'B':'A'])]}
+// secili dairenin balkon ve pencerelerinin baktigi yon
+const cephe=(k=zemin()?D.dk:D.daire)=>zemin()?V.cephe[D.blok][k]:V.cephe[k];
+function hedefler(){const k=D.blok==='A'?'B':'A';return[sira(aci),sira(zemin()?V.cephe[k][0]:V.cephe[V.blok[k][V.blok[D.blok].indexOf(D.daire)]]),...(zemin()?V.cephe[D.blok]:V.blok[D.blok].map(q=>V.cephe[q])).map(sira)]}
 function yukle(){const m=M();
-  while(inen.size<8){let en=-1,p=1e9;const[h0,h1]=hedefler();for(let i=0;i<N;i++){if(paket[m][i]||inen.has(m+i))continue;const q=i===h0?-3:i===h1?-2:i%HALKA===0?-1:uzak(i,h0);if(q<p){p=q;en=i}}
+  while(inen.size<8){let en=-1,p=1e9;const[h0,...H]=hedefler();for(let i=0;i<N;i++){if(paket[m][i]||inen.has(m+i))continue;const q=i===h0?-3:H.includes(i)?-2:i%HALKA===0?-1:uzak(i,h0);if(q<p){p=q;en=i}}
     if(en<0)break;const i=en,k=m+i;inen.add(k);fetch(dosya(m,i)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{paket[m][i]=b;coz_()}).catch(()=>new Promise(r=>setTimeout(r,1500))).finally(()=>{inen.delete(k);yukle()})}}
-function coz_(){const m=M(),h=sira(aci),h1=hedefler()[1],L=[];
-  for(let i=0;i<N;i++){const u=uzak(i,h),al=u<=PEN||i%HALKA===0||i===h1,v=resim[m].get(i);if(al&&!v&&paket[m][i]&&!cozen.has(m+i))L.push([u,i]);else if(v&&u>PEN+6&&i%HALKA&&i!==h1){v.close&&v.close();resim[m].delete(i)}}
+function coz_(){const m=M(),h=sira(aci),H=hedefler(),L=[];
+  for(let i=0;i<N;i++){const u=uzak(i,h),al=u<=PEN||i%HALKA===0||H.includes(i),v=resim[m].get(i);if(al&&!v&&paket[m][i]&&!cozen.has(m+i))L.push([u,i]);else if(v&&u>PEN+6&&i%HALKA&&!H.includes(i)){v.close&&v.close();resim[m].delete(i)}}
   L.sort((a,b)=>a[0]-b[0]);for(const[,i]of L){if(cozen.size>=4)break;const k=m+i;cozen.add(k);bitmap(paket[m][i]).then(b=>{resim[m].set(i,b);$('yukle').hidden=true;iste()}).catch(()=>{paket[m][i]=null}).finally(()=>{cozen.delete(k);coz_()})}}
 async function bitmap(b){if(window.createImageBitmap)try{return await createImageBitmap(b)}catch{}const im=new Image();im.src=URL.createObjectURL(b);await im.decode();URL.revokeObjectURL(im.src);return im}
 function iste(){if(!ciz)ciz=requestAnimationFrame(boya)}
@@ -54,7 +56,7 @@ don.onpointerdown=e=>{git_=0;hz=0;tut=[e.clientX,aci];don.setPointerCapture(e.po
 don.onpointermove=e=>{if(!tut)return;const a=tut[1]-(e.clientX-tut[0])*(KK?.45:.3),s=performance.now();hz=hz*.6+(a-aci)/Math.max(s-zaman,8)*.4;zaman=s;aci=a;iste()};
 don.onpointerup=don.onpointercancel=()=>{if(!tut)return;tut=null;if(az||performance.now()-zaman>60||Math.abs(hz)<.01)hz=0;else suz()};
 function suz(){let s=performance.now();const f=z=>{if(tut||git_||!hz)return;const g=Math.min(z-s,40);s=z;aci+=hz*g;hz*=Math.pow(.994,g);iste();if(Math.abs(hz)>.004)requestAnimationFrame(f);else hz=0};requestAnimationFrame(f)}
-function yonel(h){hz=0;let f=((h-aci)%360+540)%360-180;if(az||D.gor!=='tur'||Math.abs(f)<2){aci=aci+f;iste();return}const a0=aci,no=++kay_,s=performance.now(),T=900;git_=no;const g=z=>{if(git_!==no)return;const u=Math.min(1,Math.max(0,(z-s)/T)),v=u*u*(3-2*u);aci=a0+f*v;iste();if(u<1)requestAnimationFrame(g);else{git_=0;iste()}};requestAnimationFrame(g)}
+function yonel(h){hz=0;let f=((h-aci)%360+540)%360-180;if(az||D.gor!=='tur'||Math.abs(f)<2){aci=aci+f;iste();return}const a0=aci,no=++kay_,s=performance.now(),T=Math.min(1900,750+Math.abs(f)*7);git_=no;const g=z=>{if(git_!==no)return;const u=Math.min(1,Math.max(0,(z-s)/T)),v=u*u*u*(u*(6*u-15)+10);aci=a0+f*v;iste();if(u<1)requestAnimationFrame(g);else{git_=0;iste()}};requestAnimationFrame(g)}
 don.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){git_=0;hz=0;aci+=k*360/N;iste();e.preventDefault()}};
 new ResizeObserver(iste).observe(tv);
 
@@ -136,8 +138,9 @@ function sema(){const Z=zemin(),S=V.sema[(Z?'Z':'')+D.blok],cz=(g,c)=>`<polygon 
   const b=Object.keys(S.b).map(Number).sort((a,c)=>(a===sec)-(c===sec));
   $('sema').innerHTML=`<svg viewBox="${S.k.join(' ')}" role="img" aria-label="${Z?'Zemin kat':D.kat+'. kat'} şeması, seçili: ${Z?'Dükkân '+dno():'Daire '+no()}">${S.dis.map(g=>cz(g,'ortak')).join('')}${b.map(k=>{const q=S.b[k],s=Z?satilan.has(`${D.blok}-${dno(k)}`):satildi(k);return`<g data-k="${k}" class="${k===sec?'secili':''}${s?' satik':''}">${cz(q.p,'dis')}${q.o.map(o=>cz(o,'oda')).join('')}<text x="${q.m[0]}" y="${q.m[1]}">${Z?dno(k):no(k)}</text></g>`}).join('')}</svg>`;
   for(const g of $('sema').querySelectorAll('g'))g.onclick=()=>{if(Z)D.dk=+g.dataset.k;else D.daire=+g.dataset.k;guncel()}}
-function guncel(){sema();const Z=zemin(),d=Z?V.dukkan[D.blok][D.dk]:V.daire[D.daire],ad=Z?`${D.blok} Blok, zemin kat, Dükkân ${dno()}`:`${D.blok} Blok, ${D.kat}. kat, Daire ${no()}`,sat=Z?satilan.has(`${D.blok}-${dno()}`):satildi();
-  dugmeler($('blok'),[['A','A Blok'],['B','B Blok']],D.blok,v=>{D.blok=v;yonel(V.don.on[v]);if(!V.blok[v].includes(D.daire))D.daire=V.blok[v][V.blok[v==='A'?'B':'A'].indexOf(D.daire)];D.dk=0;D.planTek=false;guncel()});
+let yuz=null;
+function guncel(){sema();{const y=D.blok+(zemin()?'Z'+D.dk:D.daire);if(yuz&&yuz!==y){yonel(cephe());coz_()}yuz=y}const Z=zemin(),d=Z?V.dukkan[D.blok][D.dk]:V.daire[D.daire],ad=Z?`${D.blok} Blok, zemin kat, Dükkân ${dno()}`:`${D.blok} Blok, ${D.kat}. kat, Daire ${no()}`,sat=Z?satilan.has(`${D.blok}-${dno()}`):satildi();
+  dugmeler($('blok'),[['A','A Blok'],['B','B Blok']],D.blok,v=>{D.blok=v;if(!V.blok[v].includes(D.daire))D.daire=V.blok[v][V.blok[v==='A'?'B':'A'].indexOf(D.daire)];D.dk=0;D.planTek=false;guncel()});
   dugmeler($('kat'),[...(D.gor==='tur'?[[0,'Zemin']]:[]),...[1,2,3,4,5].map(k=>[k,k+'.'])],D.kat,v=>{D.kat=v;guncel()});
   $('tur_').textContent=Z?'No':'Daire';$('wa').textContent=Z?'Bu Dükkân İçin Bilgi Al':'Bu Daire İçin Bilgi Al';if(Z)dugmeler($('daire'),V.dukkan[D.blok].map((q,i)=>[i,'Dükkân '+dno(i)]),D.dk,v=>{D.dk=v;guncel()});else dugmeler($('daire'),V.blok[D.blok].map(k=>[k,'Daire '+no(k)]),D.daire,v=>{D.daire=v;guncel()});
   {const s=sat,w=$('wa');$('durum').replaceChildren(ad,s?rozet():Object.assign(document.createElement('em'),{className:'satista',textContent:'Satışta'}));[...$('daire').children].forEach((b,i)=>{if(Z?satilan.has(`${D.blok}-${dno(i)}`):satildi(V.blok[D.blok][i]))b.append(rozet())});w.classList.toggle('pasif',s);w.setAttribute('aria-disabled',s)}
