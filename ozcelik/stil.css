@@ -72,3 +72,5 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 .plan.tek{overflow:hidden;justify-content:center;padding:58px 8px 10px}.plan.tek .cerceve{width:min(100%,calc((max(48dvh,370px) - 68px)*var(--o)));height:auto;max-height:none;margin:auto}.plan.tek .cerceve img{height:auto}}
 @media(max-width:900px){#odak polygon{stroke-width:calc(2px*var(--ks,1))}}
 @media(min-width:901px) and (max-width:1250px){.ay{height:40px;margin-inline-start:4px}nav button{white-space:nowrap}header .marka{white-space:nowrap}}
+
+#panel.bos .alan,#panel.bos #gir,#panel.katsiz .olcu{display:none}#daire em{font-style:normal;color:#6b645a;min-height:44px;display:flex;align-items:center}#panel.bos .olcu{grid-template-columns:1fr}#panel.bos .eylem{grid-template-columns:1fr}

@@ -1,6 +1,8 @@
 {
 const $=i=>document.getElementById(i),V=window.VERI,say=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const D={blok:'A',kat:3,daire:5,dk:0,gece:false,gor:'tur',planTek:false,oda:null};
+const D={blok:'A',kat:3,daire:5,dk:0,gece:false,gor:'tur',planTek:false,oda:null,sec:false,ks:false};
+// acilista secim yok: bina temiz durur; kat ve daire secilince cerceve gelir. Planlar her zaman bir daireyi gosterir
+const secili=()=>D.sec||D.gor!=='tur';
 // daire numarasi: her blok kendi icinde, 1. kat 1-2-3, 2. kat 4-5-6 ... 5. kat 13-14-15
 const no=(tip=D.daire,kat=D.kat,b=D.blok)=>V.no.ilk[b]+(kat-1)*V.no.adim+V.blok[b].indexOf(tip);
 // dukkanlar ayni blokta dairelerin bittigi numaradan surer (16, 17); kat 0 = zemin
@@ -42,6 +44,7 @@ function boya(){ciz=0;const o_=tv.clientWidth*tv.clientHeight,dp=Math.min(device
   if(!tut&&!git_&&!hz){const q=net[M()].get(i);if(q){im=q;j=i}}
   if(!im)return;oran=im.width/im.height;const genis=innerWidth>900,kay=genis?185*dp:0,s=Math.max((w+2*kay)/(im.width),h/(im.height))*(KK&&oran<1.4&&!(D.gece&&V.don.gm)?1.15:1),W=(im.width)*s,H=(im.height)*s,x=(w-W)/2+kay,y=(h-H)/2;cx.imageSmoothingQuality=tut||git_?'medium':'high';cx.drawImage(im,x,y,W,H);
   const t=(j*360/N+V.don.a0)*Math.PI/180,z0=zemin()?.2:3.3+2.9*(D.kat-1),z1=zemin()?3.2:z0+2.9,G=V.iz[D.blok],E=[V.don.m[0]+V.don.r*Math.cos(t),V.don.m[1]+V.don.r*Math.sin(t),V.don.h],en=V.engel.filter(o=>o.b!==D.blok),pt=(p,z)=>{const q=izdusum([p[0],p[1],z],t);return[x+q[0]*W,y+q[1]*H]};
+  if(!secili())return;
   let Q=vurgu(j,t,z0,z1,G,E,en).map(q=>Object.assign(q.map(([p,z])=>pt(p,z)),{sol:q.sol,sag:q.sag}));
   if(!Q.length)return;cx.fillStyle='rgba(240,211,74,.38)';cx.beginPath();for(const q of Q){q.forEach((p,k)=>k?cx.lineTo(...p):cx.moveTo(...p));cx.closePath()}cx.fill();
   cx.lineWidth=(genis?3:2)*dp;cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#ffdc3c';cx.beginPath();for(const q of Q){cx.moveTo(...q[0]);cx.lineTo(...q[1]);cx.moveTo(...q[3]);cx.lineTo(...q[2]);if(q.sol){cx.moveTo(...q[0]);cx.lineTo(...q[3])}if(q.sag){cx.moveTo(...q[1]);cx.lineTo(...q[2])}}cx.stroke();
@@ -120,14 +123,14 @@ const rozet=()=>{const e=document.createElement('em');e.className='satildi';e.te
 function odak(src,tek){const o=$('odak');o.hidden=tek;if(tek){o.dataset.src='';return}
   if(o.dataset.src!==src){o.dataset.src=src;const P=V.odak[D.blok],pts=q=>q.map(c=>c.join()).join(' ');
     o.innerHTML=Object.entries(P).map(([k,L])=>L.map(q=>`<i data-k="${k}" style="background-image:url(${src.replace('.jpg','_f.webp')});clip-path:polygon(${q.map(c=>c[0]+'% '+c[1]+'%').join()})"></i>`).join('')).join('')+`<svg viewBox="0 0 100 100" preserveAspectRatio="none">${Object.entries(P).filter(([k])=>k!=='k').map(([k,L])=>L.map(q=>`<polygon data-k="${k}" points="${pts(q)}"/>`).join('')).join('')}</svg>`;
-    for(const p of o.querySelectorAll('polygon'))p.onclick=()=>{D.daire=+p.dataset.k;guncel()}}
+    for(const p of o.querySelectorAll('polygon'))p.onclick=()=>{D.sec=true;D.daire=+p.dataset.k;guncel()}}
   for(const e of o.querySelectorAll('[data-k]'))e.classList.toggle('sec1',e.dataset.k===String(D.daire))}
 function plan(){const d=V.daire[D.daire],n=$('noktalar'),U=$('planust'),tek=D.planTek,E=V.etiket[tek?'d'+D.daire:D.blok];
   $('plan').classList.toggle('tek',tek);$('cerceve').style.setProperty('--o',E.wh[0]/E.wh[1]);const src=tek?`img/plan${D.daire}.jpg`:`img/kat_${D.blok}_${D.gece?'gece':'gunduz'}.jpg`,yeni=$('planimg').getAttribute('src')!==src;
   if(yeni)$('planimg').src=src;$('planimg').alt=tek?`Daire ${no()}, yukarıdan görünüş`:`${D.blok} Blok normal kat, yukarıdan görünüş`;U.replaceChildren();odak(src,tek);
   if(tek){const b=document.createElement('button'),p=document.createElement('p');b.textContent='Bütün kat';b.onclick=()=>{D.planTek=false;guncel()};p.innerHTML=`<b>${D.kat}. kat, Daire ${no()}</b><span>${d.tip}, net ${say(d.net)} m²</span>`;U.append(b,p);if(satildi())p.append(rozet());n.replaceChildren()}
-  else{const g=innerWidth>900;n.replaceChildren(...V.blok[D.blok].map(k=>{const b=document.createElement('button'),q=(g?V.dis:V.nokta)[k];b.textContent='Daire '+no(k);b.style.left=q[0]*100+'%';b.style.top=q[1]*100+'%';b.setAttribute('aria-pressed',k===D.daire);if(satildi(k))b.append(rozet());b.onclick=()=>{if(D.daire===k)D.planTek=true;D.daire=k;guncel()};return b}));const b=document.createElement('button');b.textContent=`Yalnız Daire ${no()}`;b.onclick=()=>{D.planTek=true;guncel()};U.append(b)}
-  if($('etiketler').dataset.src!==src){$('etiketler').dataset.src=src;$('etiketler').replaceChildren(...Object.entries(E.o).map(([a,[x,y,w]])=>{const[no,o]=a.split('_'),r=V.daire[no].oda.find(q=>q.o===o);if(!r)return'';const b=document.createElement(r.k?'button':'div');b.className='oe';b.dataset.d=no;b.dataset.w=w;b.innerHTML=`<b>${r.ad}</b><span>${say(r.m2)} m²</span>`;b.style.left=x*100+'%';b.style.top=y*100+'%';if(r.k){b.setAttribute('aria-label',`${r.ad}, ${say(r.m2)} m², 360 derece gez`);b.onclick=()=>{D.daire=+no;guncel();git('oda');odaAc(r.k)}}return b}));}
+  else{const g=innerWidth>900;n.replaceChildren(...V.blok[D.blok].map(k=>{const b=document.createElement('button'),q=(g?V.dis:V.nokta)[k];b.textContent='Daire '+no(k);b.style.left=q[0]*100+'%';b.style.top=q[1]*100+'%';b.setAttribute('aria-pressed',k===D.daire);if(satildi(k))b.append(rozet());b.onclick=()=>{D.sec=true;if(D.daire===k)D.planTek=true;D.daire=k;guncel()};return b}));const b=document.createElement('button');b.textContent=`Yalnız Daire ${no()}`;b.onclick=()=>{D.sec=true;D.planTek=true;guncel()};U.append(b)}
+  if($('etiketler').dataset.src!==src){$('etiketler').dataset.src=src;$('etiketler').replaceChildren(...Object.entries(E.o).map(([a,[x,y,w]])=>{const[no,o]=a.split('_'),r=V.daire[no].oda.find(q=>q.o===o);if(!r)return'';const b=document.createElement(r.k?'button':'div');b.className='oe';b.dataset.d=no;b.dataset.w=w;b.innerHTML=`<b>${r.ad}</b><span>${say(r.m2)} m²</span>`;b.style.left=x*100+'%';b.style.top=y*100+'%';if(r.k){b.setAttribute('aria-label',`${r.ad}, ${say(r.m2)} m², 360 derece gez`);b.onclick=()=>{D.sec=true;D.daire=+no;guncel();git('oda');odaAc(r.k)}}return b}));}
   for(const e of $('etiketler').children){const s=tek||+e.dataset.d===D.daire;e.classList.toggle('geri',!s);e.tabIndex=s?0:-1}
   sigdir();if(yeni&&tek)requestAnimationFrame(()=>{const p=$('plan');p.scrollLeft=(p.scrollWidth-p.clientWidth)/2})}
 // telefonda secili daire, hangisi olursa olsun ayni cerceveyi doldurur ve ortalanir
@@ -149,26 +152,28 @@ $('buyuk').onkeydown=e=>{if(e.key==='ArrowLeft')$('onc').click();if(e.key==='Arr
 
 /* ---------- durum ---------- */
 /* mini kat seması: seçili dairenin ya da dükkânın plandaki yeri */
-function sema(){const Z=zemin(),S=V.sema[(Z?'Z':'')+D.blok],cz=(g,c)=>`<polygon class="${c}" points="${g.map(q=>q.join()).join(' ')}"/>`,sec=Z?D.dk:D.daire;
+function sema(){const Z=zemin(),S=V.sema[(Z?'Z':'')+D.blok],cz=(g,c)=>`<polygon class="${c}" points="${g.map(q=>q.join()).join(' ')}"/>`,sec=secili()?(Z?D.dk:D.daire):-1;
   const b=Object.keys(S.b).map(Number).sort((a,c)=>(a===sec)-(c===sec));
-  $('sema').innerHTML=`<svg viewBox="${S.k.join(' ')}" role="img" aria-label="${Z?'Zemin kat':D.kat+'. kat'} şeması, seçili: ${Z?'Dükkân '+dno():'Daire '+no()}">${S.dis.map(g=>cz(g,'ortak')).join('')}${b.map(k=>{const q=S.b[k],s=Z?satilan.has(`${D.blok}-${dno(k)}`):satildi(k);return`<g data-k="${k}" class="${k===sec?'secili':''}${s?' satik':''}">${cz(q.p,'dis')}${q.o.map(o=>cz(o,'oda')).join('')}<text x="${q.m[0]}" y="${q.m[1]}">${Z?dno(k):no(k)}</text></g>`}).join('')}</svg>`;
-  for(const g of $('sema').querySelectorAll('g'))g.onclick=()=>{if(Z)D.dk=+g.dataset.k;else D.daire=+g.dataset.k;guncel()}}
+  $('sema').innerHTML=`<svg viewBox="${S.k.join(' ')}" role="img" aria-label="${Z?'Zemin kat':D.kat+'. kat'} şeması${sec<0?'':', seçili: '+(Z?'Dükkân '+dno():'Daire '+no())}">${S.dis.map(g=>cz(g,'ortak')).join('')}${b.map(k=>{const q=S.b[k],s=Z?satilan.has(`${D.blok}-${dno(k)}`):satildi(k);return`<g data-k="${k}" class="${k===sec?'secili':''}${s?' satik':''}">${cz(q.p,'dis')}${q.o.map(o=>cz(o,'oda')).join('')}<text x="${q.m[0]}" y="${q.m[1]}">${Z?dno(k):no(k)}</text></g>`}).join('')}</svg>`;
+  for(const g of $('sema').querySelectorAll('g'))g.onclick=()=>{D.sec=true;if(Z)D.dk=+g.dataset.k;else D.daire=+g.dataset.k;guncel()}}
 let yuz=null;
-function guncel(){sema();{const y=D.blok+(zemin()?'Z'+D.dk:D.daire);if(yuz&&yuz!==y){yonel(cephe());coz_()}yuz=y}const Z=zemin(),d=Z?V.dukkan[D.blok][D.dk]:V.daire[D.daire],ad=Z?`${D.blok} Blok, zemin kat, Dükkân ${dno()}`:`${D.blok} Blok, ${D.kat}. kat, Daire ${no()}`,sat=Z?satilan.has(`${D.blok}-${dno()}`):satildi();
+function guncel(){sema();{const s=secili(),y=D.blok+(s?(zemin()?'Z'+D.dk:D.daire):'');if(yuz&&yuz!==y&&(s||yuz[0]!==y[0])){yonel(s?cephe():V.don.on[D.blok]);coz_()}yuz=y;$('panel').classList.toggle('bos',!s);$('panel').classList.toggle('katsiz',!s&&!D.ks)}const Z=zemin(),d=Z?V.dukkan[D.blok][D.dk]:V.daire[D.daire],ad=Z?`${D.blok} Blok, zemin kat, Dükkân ${dno()}`:`${D.blok} Blok, ${D.kat}. kat, Daire ${no()}`,sat=Z?satilan.has(`${D.blok}-${dno()}`):satildi();
   dugmeler($('blok'),[['A','A Blok'],['B','B Blok']],D.blok,v=>{D.blok=v;if(!V.blok[v].includes(D.daire))D.daire=V.blok[v][V.blok[v==='A'?'B':'A'].indexOf(D.daire)];D.dk=0;D.planTek=false;guncel()});
-  dugmeler($('kat'),[...(D.gor==='tur'?[[0,'Zemin']]:[]),...[1,2,3,4,5].map(k=>[k,k+'.'])],D.kat,v=>{D.kat=v;guncel()});
-  $('tur_').textContent=Z?'No':'Daire';$('wa').textContent=Z?'Bu Dükkân İçin Bilgi Al':'Bu Daire İçin Bilgi Al';if(Z)dugmeler($('daire'),V.dukkan[D.blok].map((q,i)=>[i,'Dükkân '+dno(i)]),D.dk,v=>{D.dk=v;guncel()});else dugmeler($('daire'),V.blok[D.blok].map(k=>[k,'Daire '+no(k)]),D.daire,v=>{D.daire=v;guncel()});
+  dugmeler($('kat'),[...(D.gor==='tur'?[[0,'Zemin']]:[]),...[1,2,3,4,5].map(k=>[k,k+'.'])],secili()||D.ks?D.kat:-1,v=>{D.kat=v;D.ks=true;guncel()});
+  $('tur_').textContent=Z?'No':'Daire';$('wa').textContent=Z?'Bu Dükkân İçin Bilgi Al':'Bu Daire İçin Bilgi Al';if(Z)dugmeler($('daire'),V.dukkan[D.blok].map((q,i)=>[i,'Dükkân '+dno(i)]),secili()?D.dk:-1,v=>{D.sec=true;D.dk=v;guncel()});else dugmeler($('daire'),V.blok[D.blok].map(k=>[k,'Daire '+no(k)]),secili()?D.daire:-1,v=>{D.sec=true;D.daire=v;guncel()});
+  if(!secili()&&!D.ks){const e=document.createElement('em');e.textContent='Önce kat seçin';$('daire').replaceChildren(e)}
   {const s=sat,w=$('wa');$('durum').replaceChildren(ad,s?rozet():Object.assign(document.createElement('em'),{className:'satista',textContent:'Satışta'}));[...$('daire').children].forEach((b,i)=>{if(Z?satilan.has(`${D.blok}-${dno(i)}`):satildi(V.blok[D.blok][i]))b.append(rozet())});w.classList.toggle('pasif',s);w.setAttribute('aria-disabled',s)}
   $('tip').textContent=Z?'Dükkân':d.tip;$('net').textContent=say(d.net)+' m²';$('brut').textContent=say(d.brut)+' m²';
   $('wa').href='https://wa.me/905327472910?text='+encodeURIComponent(`Merhaba, Proje Özçelik ${ad} (${Z?'':d.tip+', '}net ${say(d.net)} m²) hakkında bilgi almak istiyorum.`);
   if(sat)$('wa').removeAttribute('href');
+  if(!secili()){$('durum').textContent=D.ks?(Z?'Dükkân seçin':'Daire seçin'):'Kat ve daire seçin';const w=$('wa');w.textContent='Proje İçin Bilgi Al';w.classList.remove('pasif');w.removeAttribute('aria-disabled');w.href='https://wa.me/905327472910?text='+encodeURIComponent('Merhaba, Proje Özçelik hakkında bilgi almak istiyorum.')}
   document.body.classList.toggle('gecemi',D.gece);$('gece').setAttribute('aria-pressed',D.gece);$('gece').lastElementChild.textContent=D.gece?'Gündüz':'Gece';$('gece').setAttribute('aria-label',D.gece?'Gündüz görünüşüne geç':'Gece görünüşüne geç');
   if(!Z)plan();iste()}
 function git(g){if(!bolum.includes(g))g='tur';const e_=D.gor;D.gor=g;if(g==='planlar'){if(zemin())D.kat=1;if(e_==='tur')D.planTek=false}if(e_!==g)guncel();for(const b of bolum)$(b).hidden=b!==g;$('panel').hidden=!(g==='tur'||g==='planlar');for(const b of document.querySelectorAll('header [data-git]:not(.marka)')){b.getAttribute('data-git')===(g==='oda'?'planlar':g)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
   if(g!=='filmler')document.querySelectorAll('video').forEach(v=>v.pause());if(g==='tur')iste();if(g==='planlar')plan();if(g==='galeri')galeri();if(g!=='oda'&&location.hash.slice(1)!==g)history.replaceState(null,'','#'+g)}
 document.querySelectorAll('[data-git]').forEach(b=>b.onclick=()=>git(b.getAttribute('data-git')));
 $('gece').onclick=()=>{D.gece=!D.gece;const e=resim[D.gece?'g':'n'];for(const[k,v]of e){v.close&&v.close();e.delete(k)}yukle();coz_();guncel();netle()};
-$('gir').onclick=()=>{if(zemin()){const f=V.dukkan[D.blok][D.dk].f;G=V.galeri.filter(x=>x.f.startsWith(f+'_'));gi=D.gece?1:0;buyuk();$('buyuk').showModal();return}git('oda');odaAc(V.daire[D.daire].oda.find(o=>o.k&&/salon/.test(o.k)).k)};
+$('gir').onclick=()=>{D.sec=true;if(zemin()){const f=V.dukkan[D.blok][D.dk].f;G=V.galeri.filter(x=>x.f.startsWith(f+'_'));gi=D.gece?1:0;buyuk();$('buyuk').showModal();return}git('oda');odaAc(V.daire[D.daire].oda.find(o=>o.k&&/salon/.test(o.k)).k)};
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='oda')git(h)});
 yukle();guncel();setTimeout(netle,900);git(location.hash.slice(1)||'tur');
 }
