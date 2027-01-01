@@ -1079,11 +1079,11 @@ window.VERI={
   }
  ],
  "don": {
-  "n": 48,
+  "n": 96,
   "bas": 0,
   "on": {
    "A": -15,
-   "B": 170
+   "B": 172.5
   },
   "a0": -60,
   "m": [
@@ -1310,6 +1310,13 @@ window.VERI={
     -14.94
    ]
   ]
+ },
+ "no": {
+  "ilk": {
+   "A": 1,
+   "B": 1
+  },
+  "adim": 3
  },
  "blok": {
   "A": [
@@ -1734,177 +1741,177 @@ window.VERI={
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 1, salon",
+   "ad": "B Blok, 1+1, salon",
    "f": "ic1_salon.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 1, salon, ikinci açı",
+   "ad": "B Blok, 1+1, salon, ikinci açı",
    "f": "ic1_salon_aci2.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 1, mutfak",
+   "ad": "B Blok, 1+1, mutfak",
    "f": "ic1_mutfak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 1, yatak odası",
+   "ad": "B Blok, 1+1, yatak odası",
    "f": "ic1_yatak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 1, banyo",
+   "ad": "B Blok, 1+1, banyo",
    "f": "ic1_banyo.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 2, salon",
+   "ad": "B Blok, 3+1 (87,48 m²), salon",
    "f": "ic2_salon.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 2, salon, ikinci açı",
+   "ad": "B Blok, 3+1 (87,48 m²), salon, ikinci açı",
    "f": "ic2_salon_aci2.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 2, mutfak",
+   "ad": "B Blok, 3+1 (87,48 m²), mutfak",
    "f": "ic2_mutfak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 2, yatak odası",
+   "ad": "B Blok, 3+1 (87,48 m²), yatak odası",
    "f": "ic2_yatak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 2, banyo",
+   "ad": "B Blok, 3+1 (87,48 m²), banyo",
    "f": "ic2_banyo.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 2, balkon",
+   "ad": "B Blok, 3+1 (87,48 m²), balkon",
    "f": "ic2_balkon.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 3, salon",
+   "ad": "B Blok, 3+1 (82,92 m²), salon",
    "f": "ic3_salon.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 3, salon, ikinci açı",
+   "ad": "B Blok, 3+1 (82,92 m²), salon, ikinci açı",
    "f": "ic3_salon_aci2.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 3, mutfak",
+   "ad": "B Blok, 3+1 (82,92 m²), mutfak",
    "f": "ic3_mutfak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 3, yatak odası",
+   "ad": "B Blok, 3+1 (82,92 m²), yatak odası",
    "f": "ic3_yatak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 3, banyo",
+   "ad": "B Blok, 3+1 (82,92 m²), banyo",
    "f": "ic3_banyo.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 3, balkon",
+   "ad": "B Blok, 3+1 (82,92 m²), balkon",
    "f": "ic3_balkon.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 4, salon",
+   "ad": "A Blok, 2+1, salon",
    "f": "ic4_salon.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 4, salon, ikinci açı",
+   "ad": "A Blok, 2+1, salon, ikinci açı",
    "f": "ic4_salon_aci2.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 4, mutfak",
+   "ad": "A Blok, 2+1, mutfak",
    "f": "ic4_mutfak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 4, yatak odası",
+   "ad": "A Blok, 2+1, yatak odası",
    "f": "ic4_yatak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 4, banyo",
+   "ad": "A Blok, 2+1, banyo",
    "f": "ic4_banyo.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 4, balkon",
+   "ad": "A Blok, 2+1, balkon",
    "f": "ic4_balkon.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 5, salon",
+   "ad": "A Blok, 3+1 (101,52 m²), salon",
    "f": "ic5_salon.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 5, salon, ikinci açı",
+   "ad": "A Blok, 3+1 (101,52 m²), salon, ikinci açı",
    "f": "ic5_salon_aci2.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 5, mutfak",
+   "ad": "A Blok, 3+1 (101,52 m²), mutfak",
    "f": "ic5_mutfak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 5, yatak odası",
+   "ad": "A Blok, 3+1 (101,52 m²), yatak odası",
    "f": "ic5_yatak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 5, banyo",
+   "ad": "A Blok, 3+1 (101,52 m²), banyo",
    "f": "ic5_banyo.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 5, balkon",
+   "ad": "A Blok, 3+1 (101,52 m²), balkon",
    "f": "ic5_balkon.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 6, salon",
+   "ad": "A Blok, 3+1 (92,76 m²), salon",
    "f": "ic6_salon.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 6, salon, ikinci açı",
+   "ad": "A Blok, 3+1 (92,76 m²), salon, ikinci açı",
    "f": "ic6_salon_aci2.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 6, mutfak",
+   "ad": "A Blok, 3+1 (92,76 m²), mutfak",
    "f": "ic6_mutfak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 6, yatak odası",
+   "ad": "A Blok, 3+1 (92,76 m²), yatak odası",
    "f": "ic6_yatak.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 6, banyo",
+   "ad": "A Blok, 3+1 (92,76 m²), banyo",
    "f": "ic6_banyo.jpg"
   },
   {
    "g": "Daire içleri",
-   "ad": "Daire 6, balkon",
+   "ad": "A Blok, 3+1 (92,76 m²), balkon",
    "f": "ic6_balkon.jpg"
   },
   {
