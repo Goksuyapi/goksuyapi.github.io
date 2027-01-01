@@ -130,8 +130,14 @@ function plan(){const d=V.daire[D.daire],n=$('noktalar'),U=$('planust'),tek=D.pl
   if($('etiketler').dataset.src!==src){$('etiketler').dataset.src=src;$('etiketler').replaceChildren(...Object.entries(E.o).map(([a,[x,y,w]])=>{const[no,o]=a.split('_'),r=V.daire[no].oda.find(q=>q.o===o);if(!r)return'';const b=document.createElement(r.k?'button':'div');b.className='oe';b.dataset.d=no;b.dataset.w=w;b.innerHTML=`<b>${r.ad}</b><span>${say(r.m2)} m²</span>`;b.style.left=x*100+'%';b.style.top=y*100+'%';if(r.k){b.setAttribute('aria-label',`${r.ad}, ${say(r.m2)} m², 360 derece gez`);b.onclick=()=>{D.daire=+no;guncel();git('oda');odaAc(r.k)}}return b}));}
   for(const e of $('etiketler').children){const s=tek||+e.dataset.d===D.daire;e.classList.toggle('geri',!s);e.tabIndex=s?0:-1}
   sigdir();if(yeni&&tek)requestAnimationFrame(()=>{const p=$('plan');p.scrollLeft=(p.scrollWidth-p.clientWidth)/2})}
+// telefonda secili daire, hangisi olursa olsun ayni cerceveyi doldurur ve ortalanir
+let zum=1;
+function odakla(){const c=$('cerceve'),p=$('plan'),L=V.odak[D.blok][D.daire];if(innerWidth>900||D.planTek||!p.clientWidth){zum=1;c.style.transform='';c.style.setProperty('--ks',1);return}
+  const W=c.offsetWidth,H=c.offsetHeight||W*.5833,N_=L.flat(),x=N_.map(q=>q[0]*W/100),y=N_.map(q=>q[1]*H/100),x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y),ust=56,PW=p.clientWidth,PH=p.clientHeight;
+  zum=Math.min((PW-14)/(x1-x0),(PH-ust-12)/(y1-y0));c.style.setProperty('--ks',1/zum);
+  c.style.transform=`translate(${PW/2-c.offsetLeft-zum*(x0+x1)/2}px,${ust+(PH-ust-12)/2-c.offsetTop-zum*(y0+y1)/2}px) scale(${zum})`}
 // etiket odaya sigmazsa iki satira iner, sonra kuculur
-function sigdir(){const W=$('cerceve').clientWidth;if(!W)return;const tek=D.planTek,gizle=!tek&&W<820;$('etiketler').hidden=gizle;if(gizle)return;for(const e of $('etiketler').children){const yer=Math.max(e.dataset.w*W,26);e.style.whiteSpace='nowrap';let f=tek?Math.min(14,Math.max(11,W/80)):Math.min(12.5,Math.max(10,W/105));const en=tek?10:9;e.style.fontSize=f+'px';if(e.offsetWidth>yer&&/ \D/.test(e.firstChild.textContent)){e.firstChild.innerHTML=e.firstChild.textContent.replace(' ','<br>')}while(e.offsetWidth>yer&&f>en){f-=.5;e.style.fontSize=f+'px'}}}
+function sigdir(){odakla();const W=$('cerceve').clientWidth*zum;if(!W)return;const tek=D.planTek,gizle=!tek&&W<430;$('etiketler').hidden=gizle;if(gizle)return;for(const e of $('etiketler').children){const yer=Math.max(e.dataset.w*W,26);e.style.whiteSpace='nowrap';let f=innerWidth>900?(tek?Math.min(14,Math.max(11,W/80)):Math.min(12.5,Math.max(10,W/105))):Math.min(11.5,Math.max(9,W/(tek?37:60)));const en=innerWidth>900?(tek?10:9):8;e.style.fontSize=f+'px';if(e.offsetWidth>yer&&/ \D/.test(e.firstChild.textContent)){e.firstChild.innerHTML=e.firstChild.textContent.replace(' ','<br>')}while(e.offsetWidth>yer&&f>en){f-=.5;e.style.fontSize=f+'px'}}}
 new ResizeObserver(sigdir).observe($('cerceve'));
 
 /* ---------- galeri ---------- */
