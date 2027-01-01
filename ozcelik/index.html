@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Proje Özçelik — 2 Blok, 30 Daire 4 Dükkanlık Proje</title>
+<meta name="claude:search" content="Göksu Yapı'nın Türkeli, Sinop'taki Proje Özçelik için etkileşimli tanıtım sitesi. Ziyaretçi 3D binayı döndürür, gündüz ve gece arasında geçer, A veya B Blok ile katı seçer, daire planını ve net, brüt alanını görür, odaları 360 derece gezer, galeriye ve filmlere bakar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head><body>
+<header>
+  <a class="tumproje" href="../">← Tüm Projeler</a>
+  <button class="marka" data-git="tur" aria-label="Göksu Yapı, başa dön"><img src="img/logo.jpg" alt="Göksu Yapı Gayrimenkul"><span><b>Proje Özçelik</b><small>2 blok, 30 daire, 4 dükkân, otoparklı</small></span></button>
+  <nav aria-label="Bölümler">
+    <button data-git="tur">3D tur</button><button data-git="planlar">Planlar</button><button data-git="galeri">Galeri</button><button data-git="filmler">Filmler</button>
+  </nav>
+  <div class="sag"><button data-git="konum">Konum</button><button data-git="iletisim">İletişim</button><button id="gece" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span>Gece</span></button><img class="ay" src="img/ay_amblem.webp" alt="A.Y. 3D Mimari Sunum" width="112" height="76"></div>
+</header>
+<main>
+  <section id="tur" class="sahne">
+    <h1 class="baslik"><b>Proje Özçelik</b><span>2 Blok, 30 Daire 4 Dükkanlık Proje</span><span>Otoparklı</span></h1>
+    <div id="don" tabindex="0" role="img" aria-label="Binanın dönen 3D görünüşü. Sürükleyerek ya da ok tuşlarıyla döndürün."><canvas id="tuval"></canvas><p class="yukle" id="yukle">3D görünüş yükleniyor</p><p class="ipucu" id="ipucu">Döndürmek için sürükleyin</p></div>
+  </section>
+  <section id="planlar" class="sahne" hidden>
+    <div class="plan" id="plan"><div class="cerceve" id="cerceve"><img id="planimg" alt=""><div id="etiketler"></div><div id="noktalar"></div></div></div><div id="planust"></div>
+  </section>
+  <section id="oda" class="sahne" hidden>
+    <canvas id="kure" tabindex="0" aria-label="360 derece oda görünüşü. Sürükleyerek çevrenize bakın."></canvas>
+    <p class="yukle" id="odayukle" hidden>Oda yükleniyor</p>
+    <div class="odaust"><button id="cik">Plana dön</button><p><b id="odaad"></b><span id="odam2"></span></p></div>
+    <div class="odalar" id="odalar"></div>
+  </section>
+  <section id="galeri" class="sayfa" hidden><h1>Galeri</h1><div class="sec" id="galsec"></div><div class="izgara" id="izgara"></div></section>
+  <section id="filmler" class="sayfa" hidden><h1>Filmler</h1><div class="filmler">
+    <figure><video controls playsinline preload="none" poster="img/tanitim.jpg" src="film/Goksu_Tanitim_Filmi.mp4"></video><figcaption><b>Tanıtım filmi</b>Arsadan geceye bina, dükkânlar ve daire içleri</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/drone.jpg" src="film/Goksu_Drone_Filmi.mp4"></video><figcaption><b>Drone filmi</b>Mustafa Bozkurt Caddesi, Halkpazarı, spor salonu, Fatih Camisi, okul ve stadyum</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/dairef.jpg" src="film/Goksu_Daire_Filmi.mp4"></video><figcaption><b>Daire filmi</b>Daire 5 tipinin içinde tur: antreden salona, mutfağa ve odalara</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/sitef.jpg" src="film/Goksu_Site_Filmi.mp4"></video><figcaption><b>Site filmi</b>Bu sitede daire seçmek ve odaları 360° gezmek</figcaption></figure>
+    </div></section>
+  <section id="konum" class="sayfa" hidden><h1>Her şeye yakın bir konum</h1><div class="konum"><img src="img/ustten.jpg" alt="Projenin çevresiyle tam üstten görünüşü: A Blok, B Blok, Fatih Camii ve Mustafa Bozkurt Caddesi"><div>
+    <p class="adres">Mustafa Bozkurt Caddesi, 290 ada 1 ve 2 parsel, Türkeli / Sinop</p>
+    <ul><li><b>Halkpazarı</b><span>yanında</span></li><li><b>Türkeli Kapalı Spor Salonu</b><span>yanında</span></li><li><b>Fatih Camisi</b><span>yanında</span></li><li><b>Atatürk Orta ve İlkokulu</b><span>100 m mesafede</span></li><li><b>Türkeli Stadyumu</b><span>150 m mesafede</span></li></ul>
+    <p class="kucuk">Uzaklıklar yaklaşıktır.</p>
+    <a class="dugme koyu" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=41.942244,34.340341">Haritada aç</a></div></div>
+    <img class="vaziyet" src="img/vaziyet.jpg" alt="Vaziyet planı"></section>
+  <section id="iletisim" class="sayfa" hidden><h1>Proje Özçelik</h1><p class="slogan">2 Blok, 30 Daire 4 Dükkanlık Proje, otoparklı</p><div class="iletisim"><img src="img/logo.jpg" alt="Göksu Yapı Gayrimenkul"><div><p class="tel"><a href="tel:+905327472910">+90 532 747 29 10</a></p><p>Mustafa Bozkurt Caddesi, 290 ada 1 ve 2 parsel<br>Türkeli / Sinop</p><a class="dugme yesil" target="_blank" rel="noopener" href="https://wa.me/905327472910?text=Merhaba%2C%20Proje%20%C3%96z%C3%A7elik%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">WhatsApp'tan yazın</a></div></div><p class="ayimza"><a href="https://www.instagram.com/ay.3dsunum" target="_blank" rel="noopener"><img src="img/ay_tam.webp" alt="A.Y. 3D Mimari Sunum" width="560" height="469"><b>@ay.3dsunum</b></a></p></section>
+  <aside id="panel" aria-label="Daire seçimi">
+    <div class="sec" id="blok"></div>
+    <div class="satir"><span>Kat</span><div class="sec" id="kat"></div></div>
+    <div class="satir"><span>Daire</span><div class="sec" id="daire"></div></div>
+    <p class="durum" id="durum" role="status"></p>
+    <div class="alan"><p><b id="tip"></b></p><p>Net <b id="net"></b></p><p>Brüt <b id="brut"></b></p></div>
+    <div class="eylem"><button class="dugme koyu" id="gir">İçeri gir</button><a class="dugme yesil" id="wa" target="_blank" rel="noopener">Bu Daire İçin Bilgi Al</a></div>
+  </aside>
+</main>
+<p class="dip"><span>Çevre ve manzara temsilîdir.</span><span>Harita verisi © OpenStreetMap katkıcıları</span></p>
+<dialog id="buyuk"><button id="kapat" aria-label="Kapat">Kapat</button><button id="onc" aria-label="Önceki görsel">‹</button><img id="buyukimg" alt=""><button id="son" aria-label="Sonraki görsel">›</button><p id="buyukad"></p></dialog>
+<script src="veri.js"></script><script src="satis.js"></script><script src="uygulama.js"></script>
+</body></html>

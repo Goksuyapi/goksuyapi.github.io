@@ -22,15 +22,9 @@ footer{background:#2b2d31;color:#fff}footer>div{max-width:1080px;margin:0 auto;p
 <main><h1>Proje Seçimi</h1><p>Gezmek istediğiniz projeye dokunun.</p>
 <div class="k">
 <a class="p" href="ozdemir/"><div class="g"><img src="secim/ozdemir.jpg" alt="Proje Özdemir, binanın görünüşü"></div><div class="y"><h2>Proje Özdemir</h2><p><span>129 Ada 19 Parsel</span> - <span>12 Daire</span></p><div class="d">3D gez</div></div></a>
-<div class="p kapali" id="oz"><div class="g"><svg viewBox="0 0 64 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 57h58M8 57V21l10-9 10 9v36M36 57V21l10-9 10 9v36M15 28v2M21 28v2M15 37v2M21 37v2M15 46v2M21 46v2M43 28v2M49 28v2M43 37v2M49 37v2M43 46v2M49 46v2"/></svg></div><div class="y"><h2>Proje Özçelik</h2><p><span>2 Blok</span> - <span>30 Daire</span></p><div class="d">Çok yakında</div></div></div>
+<a class="p" href="ozcelik/"><div class="g"><img src="secim/ozcelik.jpg" alt="Proje Özçelik, iki bloğun görünüşü"></div><div class="y"><h2>Proje Özçelik</h2><p><span>2 Blok</span> - <span>30 Daire</span></p><div class="d">3D gez</div></div></a>
 </div></main>
 <footer><div><div><small>Bilgi için</small><a class="t" href="tel:05327472910">0532 747 29 10</a></div><a class="ay" href="https://www.instagram.com/ay.3dsunum" target="_blank" rel="noopener"><img src="secim/ay_tam.webp" alt="A.Y. 3D Mimari Sunum">@ay.3dsunum</a></div></footer>
 <script>
-// Proje Özçelik sitesi yayına girince kart kendiliğinden açılır
-fetch('proje-ozcelik/', { cache: 'no-cache' }).then(async r => {
-  if (!r.ok) return; const k = document.getElementById('oz'), a = document.createElement('a'); a.className = 'p'; a.href = 'proje-ozcelik/'; a.append(...k.childNodes); k.replaceWith(a); a.querySelector('.d').textContent = '3D gez';
-  const g = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('meta[property="og:image"]')?.content; if (!g) return;
-  const i = new Image(); i.alt = 'Proje Özçelik, binanın görünüşü'; i.onload = () => a.querySelector('.g').replaceChildren(i); i.src = new URL(g, a.href).href;
-}).catch(() => 0);
 document.addEventListener('contextmenu', e => e.preventDefault());
 </script></body></html>
