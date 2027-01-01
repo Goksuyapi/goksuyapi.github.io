@@ -4,7 +4,7 @@ const D={blok:'A',kat:3,daire:5,dk:0,gece:false,gor:'tur',planTek:false,oda:null
 // daire numarasi: her blok kendi icinde, 1. kat 1-2-3, 2. kat 4-5-6 ... 5. kat 13-14-15
 const no=(tip=D.daire,kat=D.kat,b=D.blok)=>V.no.ilk[b]+(kat-1)*V.no.adim+V.blok[b].indexOf(tip);
 // dukkanlar ayni blokta dairelerin bittigi numaradan surer (16, 17); kat 0 = zemin
-const dno=(i=D.dk,b=D.blok)=>V.no.ilk[b]+5*V.no.adim+i,zemin=()=>D.kat===0;
+const dno=(i=D.dk,b=D.blok)=>V.dukkan[b][i].no,zemin=()=>D.kat===0;
 const bolum=['tur','planlar','oda','galeri','filmler','konum','iletisim'];
 const dugmeler=(el,L,sec,fn)=>{el.replaceChildren(...L.map(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',v===sec);b.onclick=()=>fn(v);return b}))};
 
@@ -124,7 +124,12 @@ $('kapat').onclick=()=>$('buyuk').close();$('onc').onclick=()=>{gi=(gi-1+G.lengt
 $('buyuk').onkeydown=e=>{if(e.key==='ArrowLeft')$('onc').click();if(e.key==='ArrowRight')$('son').click()};
 
 /* ---------- durum ---------- */
-function guncel(){const Z=zemin(),d=Z?V.dukkan[D.blok][D.dk]:V.daire[D.daire],ad=Z?`${D.blok} Blok, zemin kat, Dükkân ${dno()}`:`${D.blok} Blok, ${D.kat}. kat, Daire ${no()}`,sat=Z?satilan.has(`${D.blok}-${dno()}`):satildi();
+/* mini kat seması: seçili dairenin ya da dükkânın plandaki yeri */
+function sema(){const Z=zemin(),S=V.sema[(Z?'Z':'')+D.blok],cz=(g,c)=>`<polygon class="${c}" points="${g.map(q=>q.join()).join(' ')}"/>`,sec=Z?D.dk:D.daire;
+  const b=Object.keys(S.b).map(Number).sort((a,c)=>(a===sec)-(c===sec));
+  $('sema').innerHTML=`<svg viewBox="${S.k.join(' ')}" role="img" aria-label="${Z?'Zemin kat':D.kat+'. kat'} şeması, seçili: ${Z?'Dükkân '+dno():'Daire '+no()}">${S.dis.map(g=>cz(g,'ortak')).join('')}${b.map(k=>{const q=S.b[k],s=Z?satilan.has(`${D.blok}-${dno(k)}`):satildi(k);return`<g data-k="${k}" class="${k===sec?'secili':''}${s?' satik':''}">${cz(q.p,'dis')}${q.o.map(o=>cz(o,'oda')).join('')}<text x="${q.m[0]}" y="${q.m[1]}">${Z?dno(k):no(k)}</text></g>`}).join('')}</svg>`;
+  for(const g of $('sema').querySelectorAll('g'))g.onclick=()=>{if(Z)D.dk=+g.dataset.k;else D.daire=+g.dataset.k;guncel()}}
+function guncel(){sema();const Z=zemin(),d=Z?V.dukkan[D.blok][D.dk]:V.daire[D.daire],ad=Z?`${D.blok} Blok, zemin kat, Dükkân ${dno()}`:`${D.blok} Blok, ${D.kat}. kat, Daire ${no()}`,sat=Z?satilan.has(`${D.blok}-${dno()}`):satildi();
   dugmeler($('blok'),[['A','A Blok'],['B','B Blok']],D.blok,v=>{D.blok=v;yonel(V.don.on[v]);if(!V.blok[v].includes(D.daire))D.daire=V.blok[v][V.blok[v==='A'?'B':'A'].indexOf(D.daire)];D.dk=0;D.planTek=false;guncel()});
   dugmeler($('kat'),[...(D.gor==='tur'?[[0,'Zemin']]:[]),...[1,2,3,4,5].map(k=>[k,k+'.'])],D.kat,v=>{D.kat=v;guncel()});
   $('tur_').textContent=Z?'No':'Daire';$('wa').textContent=Z?'Bu Dükkân İçin Bilgi Al':'Bu Daire İçin Bilgi Al';if(Z)dugmeler($('daire'),V.dukkan[D.blok].map((q,i)=>[i,'Dükkân '+dno(i)]),D.dk,v=>{D.dk=v;guncel()});else dugmeler($('daire'),V.blok[D.blok].map(k=>[k,'Daire '+no(k)]),D.daire,v=>{D.daire=v;guncel()});
