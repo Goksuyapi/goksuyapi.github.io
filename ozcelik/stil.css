@@ -84,3 +84,5 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 .kabinde .odalar{justify-content:center;flex-wrap:wrap;padding:18px 16px 22px}.kabinde .odalar button{min-width:96px;min-height:52px;font-size:17px}
 .odalar,.odaust{transition:opacity .25s}.yolda .odalar,.yolda .odaust,.yolda .odanokta{opacity:0;pointer-events:none}
 @media(max-width:900px){.kabinde .odalar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kabinde .odalar button{min-width:0}.nokta3{padding:7px 11px;font-size:14px}.nokta3 span{font-size:12px}.odaust{right:16px}.bgir{margin-top:6px}}
+@media(max-width:900px){.girisde .baslik{display:none}}
+.bakis{position:absolute;right:20px;top:16px;min-height:44px;padding:8px 16px;border-radius:10px;background:#f4f0e8f2;color:var(--yazi);font-weight:600;box-shadow:0 4px 14px #0003}@media(max-width:900px){.bakis{right:12px;top:auto;bottom:12px;font-size:14px}.ipucu{right:auto;left:12px;bottom:16px}}
