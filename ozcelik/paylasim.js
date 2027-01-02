@@ -29,7 +29,7 @@ window.PAYLAS={
     "Dikey",
     "film/dikey/Tanitim_Filmi_Dikey.mp4",
     "Instagram Reels ve WhatsApp için dikey",
-    26
+    27
    ],
    [
     "Durum 1",
@@ -47,7 +47,7 @@ window.PAYLAS={
     "Yatay",
     "film/Tanitim_Filmi.mp4",
     "Bilgisayar, YouTube ve Facebook için yatay",
-    28
+    22
    ]
   ],
   "yazi": "Türkeli’de gün batarken yeni bir hayat başlıyor.\n\nGöksu Yapı’dan Proje Özçelik: 2 blok, 30 daire, 4 dükkân ve otopark. Halkpazarı, Fatih Camisi ve spor salonu yanı başınızda, okul 100 metre, stadyum 150 metre.\n\n44 yıldır güven inşa ediyoruz. Dairenizi birlikte seçelim.\n\n📍 Mustafa Bozkurt Caddesi, Türkeli / Sinop\n📞 0532 747 29 10\n🌐 goksuyapi.github.io/ozcelik\n\n#göksuyapı #projeözçelik #türkeli #sinop #türkelisinop #sinopemlak #satılıkdaire #yeniproje #konutprojesi #gayrimenkul"
@@ -81,7 +81,7 @@ window.PAYLAS={
     "Yatay",
     "film/Goksu_Tanitim_Filmi.mp4",
     "Bilgisayar, YouTube ve Facebook için yatay",
-    30
+    31
    ]
   ],
   "yazi": "Boş arsadan ışıl ışıl bir geceye.\n\nProje Özçelik: 2 blok, 30 daire, 4 dükkân ve otopark. Aydınlık salonlar, ferah mutfaklar ve cadde üzerinde dükkânlar.\n\nYerinizi almak için bize ulaşın.\n\n📍 Mustafa Bozkurt Caddesi, Türkeli / Sinop\n📞 0532 747 29 10\n🌐 goksuyapi.github.io/ozcelik\n\n#göksuyapı #projeözçelik #türkeli #sinop #türkelisinop #sinopemlak #satılıkdaire #yeniproje #konutprojesi #gayrimenkul #satılıkdükkan"
