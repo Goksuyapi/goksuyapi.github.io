@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="preload" as="fetch" crossorigin href="don/b/g_92.webp" media="(min-width:901px)"><link rel="preload" as="fetch" crossorigin href="don/k/g_92.webp" media="(max-width:900px)">
-<link rel="stylesheet" href="stil.css?v=0102b">
+<link rel="stylesheet" href="stil.css?v=0102c">
 </head><body>
 <header>
   <a class="tumproje" href="../">← Tüm Projeler</a>
@@ -28,16 +28,19 @@
     <canvas id="kure" tabindex="0" aria-label="360 derece oda görünüşü. Sürükleyerek çevrenize bakın."></canvas>
     <p class="yukle" id="odayukle" hidden>Oda yükleniyor</p>
     <div class="odaust"><button id="cik">Plana dön</button><p><b id="odaad"></b><span id="odam2"></span></p></div>
+    <div class="odanokta" id="odanokta"></div>
+    <div class="asans" id="asans" hidden aria-live="polite"><i></i><i></i><p id="asno"></p></div>
     <div class="odalar" id="odalar"></div>
   </section>
   <section id="galeri" class="sayfa" hidden><h1>Galeri</h1><div class="sec" id="galsec"></div><div class="izgara" id="izgara"></div></section>
   <section id="filmler" class="sayfa" hidden><h1>Filmler</h1><div class="filmler">
-    <figure><video controls playsinline preload="none" poster="img/anaf.jpg" src="film/Tanitim_Filmi.mp4?v=0102b"></video><figcaption><b>Ana tanıtım filmi</b>Gün batımından geceye bina, konum, kat planları, daireler ve 3D tur</figcaption></figure>
-    <figure><video controls playsinline preload="none" poster="img/ozcelikf.jpg" src="film/Proje_Ozcelik_Tanitim_Filmi.mp4?v=0102b"></video><figcaption><b>Proje Özçelik tanıtım filmi</b>Bina yükselir, telefonda döner, kat planından odalara girilir</figcaption></figure>
-    <figure><video controls playsinline preload="none" poster="img/tanitim.jpg" src="film/Goksu_Tanitim_Filmi.mp4?v=0102b"></video><figcaption><b>Tanıtım filmi</b>Arsadan geceye bina, dükkânlar ve daire içleri</figcaption></figure>
-    <figure><video controls playsinline preload="none" poster="img/drone.jpg" src="film/Goksu_Drone_Filmi.mp4?v=0102b"></video><figcaption><b>Drone filmi</b>Mustafa Bozkurt Caddesi, Halkpazarı, spor salonu, Fatih Camisi, okul ve stadyum</figcaption></figure>
-    <figure><video controls playsinline preload="none" poster="img/dairef.jpg" src="film/Goksu_Daire_Filmi.mp4?v=0102b"></video><figcaption><b>Daire filmi</b>A Blok 3+1 dairenin içinde tur: antreden salona, mutfağa ve odalara</figcaption></figure>
-    <figure><video controls playsinline preload="none" poster="img/sitef.jpg" src="film/Goksu_Site_Filmi.mp4?v=0102b"></video><figcaption><b>Site filmi</b>Bu sitede daire seçmek ve odaları 360° gezmek</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/girisf.jpg" src="film/Ozcelik_Bina_Girisi_Turu.mp4?v=0102c"></video><figcaption><b>Bina girişi turu</b>Lobiden asansörle kat holüne, oradan dairenin içine</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/anaf.jpg" src="film/Tanitim_Filmi.mp4?v=0102c"></video><figcaption><b>Ana tanıtım filmi</b>Gün batımından geceye bina, konum, kat planları, daireler ve 3D tur</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/ozcelikf.jpg" src="film/Proje_Ozcelik_Tanitim_Filmi.mp4?v=0102c"></video><figcaption><b>Proje Özçelik tanıtım filmi</b>Bina yükselir, telefonda döner, kat planından odalara girilir</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/tanitim.jpg" src="film/Goksu_Tanitim_Filmi.mp4?v=0102c"></video><figcaption><b>Tanıtım filmi</b>Arsadan geceye bina, dükkânlar ve daire içleri</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/drone.jpg" src="film/Goksu_Drone_Filmi.mp4?v=0102c"></video><figcaption><b>Drone filmi</b>Mustafa Bozkurt Caddesi, Halkpazarı, spor salonu, Fatih Camisi, okul ve stadyum</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/dairef.jpg" src="film/Goksu_Daire_Filmi.mp4?v=0102c"></video><figcaption><b>Daire filmi</b>A Blok 3+1 dairenin içinde tur: antreden salona, mutfağa ve odalara</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/sitef.jpg" src="film/Goksu_Site_Filmi.mp4?v=0102c"></video><figcaption><b>Site filmi</b>Bu sitede daire seçmek ve odaları 360° gezmek</figcaption></figure>
     </div></section>
   <section id="konum" class="sayfa" hidden><h1>Her şeye yakın bir konum</h1><div class="konum"><img src="img/ustten.jpg" alt="Projenin çevresiyle tam üstten görünüşü: A Blok, B Blok, Fatih Camii ve Mustafa Bozkurt Caddesi"><div>
     <p class="adres">Mustafa Bozkurt Caddesi, 290 ada 1 ve 2 parsel, Türkeli / Sinop</p>
@@ -48,6 +51,7 @@
   <section id="iletisim" class="sayfa" hidden><h1>Proje Özçelik</h1><p class="slogan">2 Blok, 30 Daire 4 Dükkanlık Proje, otoparklı</p><div class="iletisim"><img src="img/logo.jpg" alt="Göksu Yapı Gayrimenkul"><div><p class="tel"><a href="tel:+905327472910">+90 532 747 29 10</a></p><p>Mustafa Bozkurt Caddesi, 290 ada 1 ve 2 parsel<br>Türkeli / Sinop</p><a class="dugme yesil" target="_blank" rel="noopener" href="https://wa.me/905327472910?text=Merhaba%2C%20Proje%20%C3%96z%C3%A7elik%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">WhatsApp'tan yazın</a></div></div><p class="ayimza"><a href="https://www.instagram.com/ay.3dsunum" target="_blank" rel="noopener"><img src="img/ay_rozet.webp" alt="A.Y. 3D Mimari Sunum, @ay.3dsunum" width="704" height="249"></a></p></section>
   <aside id="panel" aria-label="Daire seçimi">
     <div class="sec" id="blok"></div>
+    <button type="button" class="bgir" id="bgir" aria-pressed="false">Bina girişi</button>
     <div class="satir"><span>Kat</span><div class="sec" id="kat"></div></div>
     <div class="satir"><span id="tur_">Daire</span><div class="sec" id="daire"></div></div>
     <p class="durum" id="durum" role="status"></p>
@@ -57,5 +61,5 @@
 </main>
 <p class="dip"><span>Çevre ve manzara temsilîdir.</span><span>Harita verisi © OpenStreetMap katkıcıları</span></p>
 <dialog id="buyuk"><button id="kapat" aria-label="Kapat">Kapat</button><button id="onc" aria-label="Önceki görsel">‹</button><img id="buyukimg" alt=""><button id="son" aria-label="Sonraki görsel">›</button><p id="buyukad"></p></dialog>
-<script src="veri.js?v=0102b"></script><script src="satis.js?v=0102b"></script><script src="uygulama.js?v=0102b"></script>
+<script src="veri.js?v=0102c"></script><script src="satis.js?v=0102c"></script><script src="uygulama.js?v=0102c"></script>
 </body></html>
